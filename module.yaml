@@ -1,0 +1,29 @@
+product: jvm/app
+
+settings:
+  ktor:
+    enabled: true
+    version: 3.6.2
+  jvm:
+    mainClass: org.jetbrains.amper.ktor.ApplicationKt
+  kotlin:
+    serialization: enabled
+    compilerPlugins:
+      - id: io.ktor.ktor-compiler-plugin
+        dependency: io.ktor:ktor-compiler-plugin:3.6.2
+        options:
+          openApiEnabled: true
+          openApiCodeInference: true
+
+dependencies:
+  - $ktor.server.core
+  - $ktor.server.netty
+  - $ktor.server.config.yaml
+  - $ktor.server.htmlBuilder
+  - $ktor.server.swagger
+  - $ktor.serialization.kotlinx.json
+  - ch.qos.logback:logback-classic:1.5.38
+  - $ktor.server.contentNegotiation
+
+test-dependencies:
+  - $ktor.server.testHost
